@@ -1,0 +1,38 @@
+<odoo>
+  <data>
+
+    <!-- ইমেজ কন্টেইনারে overlay বসাই (আগের স্টেপের মতো) -->
+    <template id="product_name_overlay"
+              inherit_id="website_sale.product"
+              priority="2000">
+      <xpath expr="//div[@id='product_detail_main']//div[
+                     contains(@t-attf-class,'o_wsale_product_images')
+                     or contains(@class,'o_wsale_product_images')
+                   ]" position="inside">
+        <div class="prod-name-overlay">
+          <t t-esc="product.name"/>
+        </div>
+      </xpath>
+      <xpath expr="//div[@id='product_detail_main']//div[
+                     contains(@t-attf-class,'o_wsale_product_images')
+                     or contains(@class,'o_wsale_product_images')
+                   ]" position="attributes">
+        <attribute name="class" add="position-relative"/>
+      </xpath>
+    </template>
+    <template id="product_overlay_input"
+              inherit_id="website_sale.product"
+              priority="2001">
+      <xpath expr="//div[@id='product_details']" position="inside">
+        <div class="mb-3 o_overlay_input">
+          <label class="form-label">Img shown text</label>
+          <input type="text" class="form-control js-overlay-input"
+                 placeholder="Write here">
+          <small class="text-muted">empty</small>
+          </input>
+        </div>
+      </xpath>
+    </template>
+
+  </data>
+</odoo>
